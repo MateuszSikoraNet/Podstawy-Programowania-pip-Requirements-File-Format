@@ -1,0 +1,34 @@
+# CI runs on Python 3.12, 3.13 and 3.14 - pick versions that have wheels for all of them.
+# Check available versions with: pip index versions <package>  or  https://pypi.org/project/<package>/#history
+
+# 1. requests - no version specifier at all (any version)
+
+# 2. pydantic - exact version match with the == operator
+#    hint: must be 2.x (the code uses model_dump()), 2.12 or newer (older ones have no wheels for Python 3.14)
+
+# 3. numpy - exclude one specific version with the != operator
+#    hint: exclude any single release, e.g. one from the 1.26.x or 2.x line
+
+# 4. pandas - upper bound inclusive with the <= operator
+#    hint: 2.3.3 or newer (older ones have no wheels for Python 3.14)
+
+# 5. rich - lower bound inclusive with the >= operator
+#    hint: something from the 13.x line works fine
+
+# 6. click - upper bound exclusive with the < operator
+#    hint: stay below the next major version (current releases are 8.x)
+
+# 7. PyYAML - lower bound exclusive with the > operator
+#    hint: the 6.0.x line. Note that ">" excludes the version you write
+
+# 8. Jinja2 - compatible release with the ~= operator
+#    hint: the 3.1 line. ~= needs at least two version segments (X.Y)
+
+# 9. python-dateutil - arbitrary (string) equality with the === operator
+#    hint: === compares strings literally, so copy the exact version from PyPI (2.9.0.post0)
+
+# 10. tabulate - prefix match with the wildcard mask .* (e.g. ==X.*)
+#    hint: the 0.9 line
+
+# 11. colorama - combine several specifiers separated by a comma , (e.g. a lower and an upper bound)
+#    hint: at least 0.4.6 (the code uses just_fix_windows_console()) and below 1
