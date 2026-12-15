@@ -1,0 +1,33 @@
+name: requirements.txt (PEP 440)
+
+on: [push, pull_request]
+
+jobs:
+  pep440:
+    name: PEP 440 operators (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    container:
+      image: python:${{ matrix.python-version }}-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pytest packaging
+      - run: pytest -v tests
+
+  install:
+    name: pip install -r requirements.txt + run (Python ${{ matrix.python-version }})
+    needs: pep440
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    container:
+      image: python:${{ matrix.python-version }}-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt
+      - run: python src/main.py --name CI
